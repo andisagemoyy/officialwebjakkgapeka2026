@@ -1,0 +1,13 @@
+# Portal Resmi Aplikasi JAKK · GAPEKA 2026
+
+Portal resmi aplikasi kerja Stasiun Jakarta Kota (JAKK). Situs statis satu halaman (`index.html`) yang menampilkan dan menjelaskan 7 aplikasi:
+
+1. Pantauan Jadwal KA JAKK
+2. Edit LAPKA dan LKDR
+3. LAPKA Manual JAKK
+4. Laporan Pergerakan Kereta JAKK
+5. Kalender Dinas JAKK
+6. Simulator Stabling DAO
+7. Meja Langsir JAKK–DAO (Animasi Stabling)
+
+Deploy ke Netlify: hubungkan repo ini, tanpa build command, publish directory `/`.
