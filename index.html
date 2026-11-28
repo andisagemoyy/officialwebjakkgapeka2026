@@ -90,13 +90,15 @@ nav a:hover::after{width:100%}
 .track small{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:9.5px;letter-spacing:2px;color:rgba(255,255,255,.35)}
 .train{position:absolute;bottom:4px;height:26px;width:300px;background:linear-gradient(180deg,#f3f6fa,#cfd8e3);box-shadow:inset 0 -5px 0 var(--orange);opacity:0}
 .train::before{content:"";position:absolute;top:6px;left:28px;right:28px;height:8px;background:repeating-linear-gradient(90deg,#29405a 0 20px,transparent 20px 28px);border-radius:3px}
-.train.ke-gmr{border-radius:6px 16px 16px 6px;animation:keGmr 16s ease-in-out infinite}
-.train.ke-jakk{border-radius:16px 6px 6px 16px;animation:keJakk 16s ease-in-out infinite;animation-delay:-8s}
-@keyframes keGmr{0%{left:60px;opacity:0}6%{opacity:1}12%{left:60px}82%{left:calc(100% - 360px)}92%{opacity:1}100%{left:calc(100% - 360px);opacity:0}}
-@keyframes keJakk{0%{left:calc(100% - 360px);opacity:0}6%{opacity:1}12%{left:calc(100% - 360px)}82%{left:60px}92%{opacity:1}100%{left:60px;opacity:0}}
+.train.ke-gmr{border-radius:6px 16px 16px 6px;animation:keGmr 22s ease-in-out infinite}
+.train.ke-jakk{border-radius:16px 6px 6px 16px;animation:keJakk 22s ease-in-out infinite;animation-delay:-11s}
+@keyframes keGmr{0%{left:60px;opacity:0}5%{opacity:1}9%{left:60px}38%{left:calc(50% - 150px)}52%{left:calc(50% - 150px)}84%{left:calc(100% - 360px)}93%{opacity:1}100%{left:calc(100% - 360px);opacity:0}}
+@keyframes keJakk{0%{left:calc(100% - 360px);opacity:0}5%{opacity:1}9%{left:calc(100% - 360px)}38%{left:calc(50% - 150px)}52%{left:calc(50% - 150px)}84%{left:60px}93%{opacity:1}100%{left:60px;opacity:0}}
 .sta{position:absolute;bottom:0;top:0;width:190px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start}
 .sta.kiri{left:0;background:linear-gradient(90deg,var(--navy-2) 55%,transparent);align-items:flex-start;padding-left:24px}
 .sta.kanan{right:0;background:linear-gradient(270deg,var(--navy-3) 55%,transparent);align-items:flex-end;padding-right:24px}
+.sta.tengah{left:50%;width:auto;transform:translateX(-50%);align-items:center;background:none}
+.peron{position:absolute;left:50%;transform:translateX(-50%);width:340px;bottom:38px;height:8px;background:rgba(250,141,60,.45);border-radius:2px}
 .sign{background:#1f4e8c;border:2px solid #e8edf3;border-radius:4px;padding:3px 10px;text-align:center;line-height:1.1;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .sign small{display:block;font-size:8px;letter-spacing:2px;color:#cfe0f5}
 .sign b{display:block;font-size:13px;letter-spacing:1px;white-space:nowrap}
@@ -185,8 +187,9 @@ footer .brand strong{color:#fff}
   .grid{grid-template-columns:1fr}
   .hero-in{padding:56px 0 150px}
   .sta{width:120px}.sta.kiri{padding-left:12px}.sta.kanan{padding-right:12px}.sign b{font-size:11px}.train{width:170px}.track small{display:none}
-  @keyframes keGmr{0%{left:20px;opacity:0}6%{opacity:1}12%{left:20px}82%{left:calc(100% - 190px)}92%{opacity:1}100%{left:calc(100% - 190px);opacity:0}}
-  @keyframes keJakk{0%{left:calc(100% - 190px);opacity:0}6%{opacity:1}12%{left:calc(100% - 190px)}82%{left:20px}92%{opacity:1}100%{left:20px;opacity:0}}
+  .sta.tengah{width:auto}.peron{width:190px}
+  @keyframes keGmr{0%{left:20px;opacity:0}5%{opacity:1}9%{left:20px}38%{left:calc(50% - 85px)}52%{left:calc(50% - 85px)}84%{left:calc(100% - 190px)}93%{opacity:1}100%{left:calc(100% - 190px);opacity:0}}
+  @keyframes keJakk{0%{left:calc(100% - 190px);opacity:0}5%{opacity:1}9%{left:calc(100% - 190px)}38%{left:calc(50% - 85px)}52%{left:calc(50% - 85px)}84%{left:20px}93%{opacity:1}100%{left:20px;opacity:0}}
   .search{max-width:none;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
@@ -251,7 +254,9 @@ footer .brand strong{color:#fff}
     <div class="sta kiri"><div class="sign"><small>STASIUN</small><b>JAKARTA KOTA</b><em>JAKK</em></div></div>
     <div class="track t1"><div class="train ke-jakk"></div></div>
     <div class="track t2"><div class="train ke-gmr"></div></div>
-    <div class="sta kanan"><div class="sign"><small>STASIUN</small><b>GAMBIR</b><em>GMR</em></div></div>
+    <div class="peron"></div>
+    <div class="sta tengah"><div class="sign"><small>STASIUN</small><b>GAMBIR</b><em>GMR</em></div></div>
+    <div class="sta kanan"><div class="sign"><small>STASIUN</small><b>MANGGARAI</b><em>MRI</em></div></div>
   </div>
 </section>
 
