@@ -1,0 +1,15 @@
+{
+  "name": "Portal Resmi Aplikasi JAKK · GAPEKA 2026",
+  "short_name": "Portal JAKK",
+  "description": "Portal aplikasi kerja Stasiun Jakarta Kota.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#112941",
+  "theme_color": "#112941",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -6,6 +6,18 @@
 <title>Portal Resmi Aplikasi JAKK · GAPEKA 2026</title>
 <meta name="description" content="Portal resmi aplikasi kerja Stasiun Jakarta Kota (JAKK) GAPEKA 2026: pantauan jadwal, LAPKA, laporan kereta, kalender dinas, dan simulasi stabling DAO.">
 <meta name="theme-color" content="#112941">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portal Resmi Aplikasi JAKK · GAPEKA 2026">
+<meta property="og:description" content="9 aplikasi kerja Stasiun Jakarta Kota dalam satu tempat: jadwal, LAPKA, laporan, kalender dinas, stabling DAO, dan stanformasi.">
+<meta property="og:image" content="assets/og-portal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portal JAKK">
 <link rel="icon" type="image/webp" href="assets/logo-kai.webp">
 <style>
 :root{
@@ -165,6 +177,14 @@ html[data-theme="dark"] .open{background:var(--orange)}
 .step b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--orange);display:grid;place-items:center}
 .step strong{display:block}
 .step small{color:#a9bacb;font-size:13.5px}
+
+/* Pita animasi */
+.lintas{padding:0 0 88px}
+.lintas-frame{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#a9e3f5;aspect-ratio:1920/680}
+.lintas-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.lintas-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
+.lintas-cap a{color:var(--ink);font-weight:600;border:1px solid var(--line);padding:9px 14px;border-radius:10px;background:var(--card)}
+.lintas-cap a:hover{border-color:var(--orange)}
 
 /* Footer */
 footer{background:var(--navy-2);color:#9cb0c6;padding:40px 0;font-size:13.5px}
@@ -469,6 +489,20 @@ footer .brand strong{color:#fff}
   </div>
 </section>
 
+<section class="lintas" id="lintas" aria-label="Animasi lintas Jakarta Kota">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">LINTAS JAKARTA KOTA</div>
+        <h2>Berangkat dari JAKK.</h2>
+        <p>Lokomotif CC 206 13 01 menarik rangkaian kereta melintas di depan Stasiun Jakarta Kota.</p>
+      </div>
+    </div>
+    <div class="lintas-frame reveal"><iframe src="animasi.html?embed" title="Animasi kereta melintas di depan Stasiun Jakarta Kota" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="lintas-cap"><span>Animasi vektor HD · berjalan otomatis</span><a href="animasi.html">Lihat animasi penuh ↗</a></div>
+  </div>
+</section>
+
 <section id="kategori" style="padding-top:0">
   <div class="container">
     <div class="sec-head reveal">
@@ -550,6 +584,9 @@ document.documentElement.classList.add("js");
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     els.forEach(function(e){io.observe(e)});
   } else els.forEach(function(e){e.classList.add('in')});
+
+  // PWA
+  if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
 </script>
 </body>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animasi Lintas Jakarta Kota · CC206 (HD)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/webp" href="assets/logo-kai.webp">
+<style>
+  *{box-sizing:border-box}
+  :root{--panel:#1a2530;--panel2:#26374a;--line:#596d80;--text:#e8f0f6}
+  body{margin:0;background:#101923;color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
+  main{width:min(100%,1920px)}
+  svg{display:block;width:100%;height:auto;overflow:hidden;background:#a9e3f5;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+  .controls{display:grid;grid-template-columns:repeat(6,max-content);gap:10px 14px;align-items:center;justify-content:center;padding:12px}
+  .controls > *{min-height:40px}
+  button,input{font:inherit}
+  button{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer}
+  label{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid #2d3e50;border-radius:10px;padding:8px 12px}
+  input[type="range"]{width:220px}
+  #seconds,#status{font-variant-numeric:tabular-nums}
+  #status{color:#d3e0e9}
+  @media (max-width:900px){.controls{grid-template-columns:1fr;justify-items:center}}
+  .back{position:fixed;left:14px;top:14px;background:rgba(16,25,35,.85);color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid #2d3e50;font-weight:600;z-index:5}
+  html.embed body{display:block;background:transparent;min-height:0}
+  html.embed .controls,html.embed .back{display:none}
+</style>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<a class="back" href="./">← Portal aplikasi</a>
+<main>
+<svg id="scene" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lokomotif KAI model CC206 menarik delapan kereta berlivery Pelangi di Mars melintas di depan Stasiun Jakarta Kota">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78c8ee"/><stop offset="1" stop-color="#e4f5f9"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#d4c4aa"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#182e47"/><stop offset="1" stop-color="#44627b"/></linearGradient>
+    <linearGradient id="wrap"><stop stop-color="#16abc8"/><stop offset=".35" stop-color="#8ee3cc"/><stop offset=".62" stop-color="#f5e4a9"/><stop offset="1" stop-color="#93e56b"/></linearGradient>
+    <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#f2f4f5"/><stop offset="1" stop-color="#8e9ba5"/></linearGradient>
+    <linearGradient id="orangeBand"><stop stop-color="#e26a19"/><stop offset="1" stop-color="#ff8a29"/></linearGradient>
+    <linearGradient id="red"><stop stop-color="#81272b"/><stop offset="1" stop-color="#ed6231"/></linearGradient>
+    <pattern id="sleepers" width="86" height="40" patternUnits="userSpaceOnUse">
+      <rect x="5" y="0" width="48" height="40" rx="2" fill="#7a6657"/>
+      <circle cx="15" cy="11" r="4" fill="#c7c2b7"/>
+      <circle cx="42" cy="11" r="4" fill="#c7c2b7"/>
+    </pattern>
+    <pattern id="archgrid" width="27" height="38" patternUnits="userSpaceOnUse">
+      <rect width="27" height="38" fill="#d6e6e4"/>
+      <path d="M0 0H27V38" stroke="#9b8e75" stroke-width="4"/>
+    </pattern>
+
+    <g id="cloud" fill="#fff" opacity=".7">
+      <ellipse cx="0" cy="0" rx="65" ry="21"/>
+      <circle cx="-24" cy="-12" r="25"/>
+      <circle cx="14" cy="-19" r="32"/>
+      <circle cx="49" cy="-5" r="20"/>
+    </g>
+
+    <g id="tree">
+      <path d="M-13 10L-18-95 12-110 19 10Z" fill="#77604b"/>
+      <path d="M0-44L-55-115M5-65L57-130" stroke="#77604b" stroke-width="12"/>
+      <ellipse cy="-137" rx="85" ry="61" fill="#367d43"/>
+      <ellipse cx="-52" cy="-111" rx="55" ry="40" fill="#4e9c4d"/>
+      <ellipse cx="45" cy="-142" rx="65" ry="47" fill="#40964b"/>
+      <ellipse cx="-13" cy="-167" rx="62" ry="37" fill="#75b94d"/>
+      <ellipse cx="38" cy="-111" rx="68" ry="30" fill="#62a947"/>
+    </g>
+
+    <g id="wheel"><circle r="19" fill="#222930" stroke="#515b64" stroke-width="5"/><circle r="10" fill="#77828a"/><path d="M-8 0H8M0-8V8" stroke="#b1b9bd" stroke-width="2"/></g>
+    <g id="bogie"><rect x="-51" y="-20" width="102" height="32" rx="7" fill="#4b535b"/><use href="#wheel" x="-32"/><use href="#wheel" x="32"/><path d="M-48-15H48" stroke="#89929a" stroke-width="5"/></g>
+
+    <g id="mascot">
+      <ellipse cy="20" rx="17" ry="24" fill="#e9f1f5" stroke="#213954" stroke-width="3"/>
+      <circle cy="-9" r="18" fill="#e4f2f5" stroke="#243c54" stroke-width="3"/>
+      <ellipse cy="-9" rx="12" ry="10" fill="#102844"/>
+      <circle cx="-4" cy="-10" r="2" fill="#8ae5ff"/><circle cx="4" cy="-10" r="2" fill="#8ae5ff"/>
+      <path d="M-12 9L-23 25M12 9L23 25M-7 39L-10 48M7 39L10 48" stroke="#243c54" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Coach -->
+    <g id="coach">
+      <rect x="0" y="-10" width="19" height="8" fill="#444d55"/>
+      <rect x="9" y="-172" width="702" height="157" rx="9" fill="#14273d" stroke="#4c5863" stroke-width="3"/>
+      <rect x="12" y="-181" width="696" height="19" rx="8" fill="url(#roof)"/>
+      <path d="M45-181v-7h112v7M310-181v-7h95v7M548-181v-7h100v7" fill="#697783"/>
+      <rect x="12" y="-160" width="696" height="28" fill="#1359ab"/>
+      <rect x="12" y="-72" width="696" height="55" fill="url(#wrap)"/>
+      <path d="M12-165H84L67-74 39-17H12ZM681-165H708V-17H674Z" fill="url(#red)"/>
+      <path d="M22-92l32-16-15 28 19 9-34 20" stroke="#ff9b43" stroke-width="3" fill="none"/>
+      <rect x="25" y="-133" width="34" height="91" rx="5" fill="#b6472c" stroke="#ffc28c" stroke-width="2"/>
+      <rect x="32" y="-124" width="20" height="41" rx="3" fill="url(#glass)"/>
+      <rect x="666" y="-133" width="31" height="91" rx="5" fill="#b6472c" stroke="#ffc28c" stroke-width="2"/>
+      <rect x="672" y="-124" width="19" height="41" rx="3" fill="url(#glass)"/>
+      <g fill="url(#glass)" stroke="#77848d" stroke-width="2">
+        <rect x="88" y="-126" width="48" height="45" rx="4"/><rect x="145" y="-126" width="48" height="45" rx="4"/>
+        <rect x="202" y="-126" width="48" height="45" rx="4"/><rect x="259" y="-126" width="48" height="45" rx="4"/>
+        <rect x="316" y="-126" width="48" height="45" rx="4"/><rect x="373" y="-126" width="48" height="45" rx="4"/>
+        <rect x="430" y="-126" width="48" height="45" rx="4"/><rect x="487" y="-126" width="48" height="45" rx="4"/>
+        <rect x="544" y="-126" width="48" height="45" rx="4"/><rect x="601" y="-126" width="48" height="45" rx="4"/>
+      </g>
+      <g font-family="Arial,sans-serif" font-weight="bold" fill="#fff">
+        <text x="76" y="-141" font-size="13">EKRAF</text>
+        <text x="145" y="-140" font-size="19" letter-spacing="1">MUDIK BARENG KELUARGA</text>
+        <text x="509" y="-141" font-size="9">TAYANG LEBARAN 2026 DI BIOSKOP</text>
+        <text x="620" y="-141" font-size="20" font-style="italic">KAI</text>
+        <text x="81" y="-49" font-size="18" stroke="#377b89" stroke-width=".4">Rayakan Lebaran bersama</text>
+        <text x="324" y="-38" font-size="33" stroke="#4e8f77" stroke-width="1.1">PELANGI <tspan font-size="14">di</tspan> MARS</text>
+      </g>
+      <g transform="translate(584 -44) scale(.65)"><use href="#mascot"/><use href="#mascot" x="39"/><use href="#mascot" x="78"/></g>
+      <rect x="13" y="-17" width="694" height="16" rx="3" fill="#343d43"/>
+      <rect x="280" y="-9" width="162" height="20" rx="3" fill="#47505a"/>
+      <use href="#bogie" x="100" y="8"/><use href="#bogie" x="620" y="8"/>
+      <rect x="711" y="-7" width="20" height="8" fill="#333c43"/>
+    </g>
+
+    <!-- Lokomotif CC206 (digambar ulang sesuai referensi) -->
+    <linearGradient id="ccWhite" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9ecef"/></linearGradient>
+    <linearGradient id="ccOrange" x2="0" y2="1"><stop stop-color="#f47a1f"/><stop offset="1" stop-color="#e2620e"/></linearGradient>
+    <linearGradient id="ccRoof" x2="0" y2="1"><stop stop-color="#c9cdd1"/><stop offset="1" stop-color="#a9afb5"/></linearGradient>
+    <linearGradient id="ccGlass" x2="0" y2="1"><stop stop-color="#3f5557"/><stop offset="1" stop-color="#7e9597"/></linearGradient>
+    <pattern id="ccLouvre" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#f4f5f6"/><rect y="0" width="10" height="2.2" fill="#3a3f44"/></pattern>
+    <pattern id="ccMesh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2a2e33"/><path d="M0 0H5V5" stroke="#4a5057" stroke-width="1" fill="none"/></pattern>
+    <g id="ccWheel"><circle r="25" fill="#1d2227"/><circle r="25" fill="none" stroke="#5c656e" stroke-width="3"/><circle r="15" fill="#3b434b"/><circle r="6" fill="#8c969f"/></g>
+    <g id="ccTruck">
+      <path d="M-150-34H150L140-8H-140Z" fill="#23282d"/>
+      <rect x="-142" y="-14" width="284" height="14" rx="4" fill="#2f353b"/>
+      <use href="#ccWheel" x="-100"/><use href="#ccWheel"/><use href="#ccWheel" x="100"/>
+      <g fill="#14181c"><rect x="-128" y="-12" width="22" height="22" rx="3"/><rect x="-28" y="-12" width="22" height="22" rx="3"/><rect x="72" y="-12" width="22" height="22" rx="3"/></g>
+      <g fill="#3c444c"><circle cx="-55" cy="-18" r="6"/><circle cx="45" cy="-18" r="6"/></g>
+      <path d="M-62 4h24v12h-24zM38 4h24v12H38z" fill="#e8eaec"/>
+    </g>
+    <g id="ccCab">
+      <!-- satu kabin, menghadap ke kiri; dipakai ulang dengan cermin untuk kanan -->
+      <path d="M22-212H148V-52H14V-178Q14-200 22-212Z" fill="url(#ccWhite)" stroke="#6f7881" stroke-width="2.5"/>
+      <path d="M14-176L4-170V-90L14-84" fill="#e3e6e9" stroke="#6f7881" stroke-width="2"/>
+      <rect x="28" y="-218" width="118" height="8" rx="2" fill="#dfe2e5" stroke="#7d868e" stroke-width="1.5"/>
+      <path d="M4-210h14v-14H4z" fill="#b9bfc5" stroke="#6f7881" stroke-width="1.5"/>
+      <circle cx="11" cy="-217" r="4" fill="#f6f1c4" stroke="#6f7881"/>
+      <rect x="34" y="-198" width="48" height="40" rx="3" fill="url(#ccGlass)" stroke="#545c63" stroke-width="3"/>
+      <rect x="90" y="-198" width="48" height="40" rx="3" fill="url(#ccGlass)" stroke="#545c63" stroke-width="3"/>
+      <path d="M40-192l12 26M96-192l12 26" stroke="#c6d5d6" stroke-width="2" opacity=".5"/>
+      <path d="M18-170l-8 64" stroke="#2f363c" stroke-width="5" stroke-linecap="round"/>
+      <rect x="30" y="-148" width="100" height="20" rx="2" fill="#16191c"/>
+      <text x="80" y="-133" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" letter-spacing=".5">CC 206 13 01</text>
+      <text x="80" y="-90" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-style="italic" font-weight="900" fill="#2b3990" letter-spacing="-1">K<tspan fill="#f26a21">A</tspan>I</text>
+      <text x="80" y="-70" text-anchor="middle" font-family="Times New Roman,serif" font-size="9.5" font-weight="700" fill="#1f2d6b" letter-spacing=".5">DEPO INDUK SDT</text>
+      <path d="M22-52H148" stroke="#6f7881" stroke-width="2"/>
+    </g>
+    <g id="locoNew">
+      <rect x="-20" y="-14" width="22" height="9" fill="#333c43"/>
+      <g transform="matrix(1 0 0 0.8614 0 4.79)">
+      <!-- rangka bawah -->
+      <rect x="10" y="-60" width="860" height="26" fill="#1f2428"/>
+      <path d="M10-60H870" stroke="#3b4249" stroke-width="2"/>
+      <!-- hood pendek (kiri) -->
+      <rect x="148" y="-196" width="128" height="144" fill="url(#ccWhite)" stroke="#6f7881" stroke-width="2"/>
+      <path d="M150-200H276" stroke="#aeb4ba" stroke-width="8"/>
+      <rect x="190" y="-186" width="64" height="44" rx="2" fill="url(#ccMesh)" stroke="#6f7881" stroke-width="2"/>
+      <g fill="#d6dade" stroke="#6f7881" stroke-width="1.5"><circle cx="164" cy="-172" r="5"/><circle cx="164" cy="-150" r="5"/><circle cx="178" cy="-150" r="5"/><circle cx="164" cy="-125" r="5"/><circle cx="178" cy="-125" r="5"/></g>
+      <path d="M170-218l18 8 18-8M206-218l18 8 18-8" stroke="#2d3338" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="186" y="-212" width="60" height="10" rx="3" fill="#cfd3d7" stroke="#6f7881" stroke-width="1.5"/>
+      <!-- hood panjang -->
+      <rect x="276" y="-206" width="456" height="154" fill="url(#ccWhite)" stroke="#6f7881" stroke-width="2"/>
+      <rect x="276" y="-212" width="456" height="22" fill="url(#ccRoof)" stroke="#7d868e" stroke-width="1.5"/>
+      <path d="M352-212v22M430-212v22M508-212v22M586-212v22M664-212v22" stroke="#8c949b" stroke-width="1.5"/>
+      <!-- sabuk oranye -->
+      <path d="M148-130H732V-52H148Z" fill="url(#ccOrange)"/>
+      <!-- swoosh biru & garis putih -->
+      <path d="M520-52Q600-70 732-82V-52Z" fill="#2b3990"/>
+      <path d="M548-92Q630-118 726-128" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M560-80Q640-100 728-106" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".85"/>
+      <!-- pintu & louvre -->
+      <g fill="none" stroke="#6f7881" stroke-width="1.8">
+        <rect x="290" y="-186" width="54" height="122" rx="2"/><rect x="350" y="-186" width="54" height="122" rx="2"/>
+        <rect x="420" y="-186" width="40" height="122" rx="2"/><rect x="464" y="-186" width="40" height="122" rx="2"/>
+        <rect x="508" y="-186" width="40" height="122" rx="2"/><rect x="552" y="-186" width="40" height="122" rx="2"/>
+      </g>
+      <rect x="298" y="-176" width="24" height="96" fill="url(#ccLouvre)"/>
+      <rect x="358" y="-176" width="24" height="96" fill="url(#ccLouvre)"/>
+      <path d="M332-176V-80M392-176V-80" stroke="#545b62" stroke-width="5"/>
+      <rect x="410" y="-150" width="8" height="60" fill="url(#ccLouvre)"/>
+      <g fill="#e3e6e9" stroke="#6f7881" stroke-width="1.2">
+        <rect x="300" y="-196" width="8" height="10"/><rect x="326" y="-196" width="8" height="10"/><rect x="360" y="-196" width="8" height="10"/><rect x="386" y="-196" width="8" height="10"/>
+        <rect x="436" y="-196" width="8" height="10"/><rect x="480" y="-196" width="8" height="10"/><rect x="524" y="-196" width="8" height="10"/><rect x="568" y="-196" width="8" height="10"/>
+      </g>
+      <path d="M520-150h24M520-122h24M520-96h24" stroke="#6f7881" stroke-width="1.8"/>
+      <!-- blok radiator kanan -->
+      <rect x="598" y="-180" width="30" height="24" rx="2" fill="#1d2125"/>
+      <rect x="602" y="-176" width="22" height="16" fill="url(#ccMesh)"/>
+      <rect x="638" y="-182" width="16" height="16" rx="3" fill="#1d2125"/>
+      <rect x="632" y="-160" width="22" height="48" rx="3" fill="#1d2125"/>
+      <rect x="638" y="-106" width="16" height="14" rx="3" fill="#1d2125"/>
+      <rect x="660" y="-184" width="34" height="56" rx="4" fill="url(#ccMesh)"/>
+      <rect x="660" y="-124" width="34" height="50" rx="4" fill="url(#ccMesh)"/>
+      <rect x="698" y="-184" width="26" height="56" rx="4" fill="url(#ccMesh)"/>
+      <rect x="698" y="-124" width="26" height="50" rx="4" fill="url(#ccMesh)"/>
+      <rect x="728" y="-180" width="6" height="96" fill="#1d2125"/>
+      <!-- kabin kiri & kanan -->
+      <use href="#ccCab"/>
+      <use href="#ccCab" transform="translate(880 0) scale(-1 1)"/>
+      <!-- teks kabin kanan dibalik ulang supaya terbaca -->
+      <g>
+        <rect x="750" y="-148" width="100" height="20" rx="2" fill="#16191c"/>
+        <text x="800" y="-133" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" letter-spacing=".5">CC 206 13 01</text>
+        <rect x="738" y="-124" width="126" height="64" fill="#fbfcfc"/>
+        <text x="800" y="-90" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-style="italic" font-weight="900" fill="#2b3990" letter-spacing="-1">K<tspan fill="#f26a21">A</tspan>I</text>
+        <text x="800" y="-70" text-anchor="middle" font-family="Times New Roman,serif" font-size="9.5" font-weight="700" fill="#1f2d6b" letter-spacing=".5">DEPO INDUK SDT</text>
+      </g>
+      <!-- tangga & pegangan -->
+      <g stroke="#2d3338" stroke-width="3" fill="none">
+        <path d="M200-120V-30M228-120V-30M200-98h28M200-76h28M200-54h28"/>
+        <path d="M652-110V-30M680-110V-30M652-88h28M652-66h28"/>
+        <path d="M168-120v-6h14v6M236-120v-6h14v6" stroke="#b9bfc5"/>
+      </g>
+      </g>
+      <!-- tangki BBM & reservoir -->
+      <rect x="345" y="-34" width="190" height="44" rx="6" fill="#1b1f23"/>
+      <path d="M351-24H529" stroke="#30363c" stroke-width="2"/>
+      <!-- bogie CC (3 gandar) -->
+      <use href="#ccTruck" x="178" y="3"/>
+      <use href="#ccTruck" x="702" y="3"/>
+      <!-- bufer & kopel -->
+      <path d="M2-58h14v66l-10 10H2z" fill="#c8202a"/>
+      <path d="M878-58h-14v66l10 10h4z" fill="#c8202a"/>
+      <rect x="-10" y="-50" width="20" height="18" rx="3" fill="#5a4030"/>
+      <rect x="870" y="-50" width="20" height="18" rx="3" fill="#5a4030"/>
+      <path d="M8-30q-8 14 2 30M872-30q8 14-2 30" stroke="#1d2125" stroke-width="3" fill="none"/>
+      <rect x="878" y="-14" width="20" height="9" fill="#333c43"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <use href="#cloud" x="255" y="135"/><use href="#cloud" x="1160" y="110"/><use href="#cloud" x="1690" y="180"/>
+
+  <g opacity=".65" fill="#689ab0">
+    <path d="M30 580V330h120v250M165 580V268h120v312M292 580V355h112v225M445 580V240h130v340M597 580V315h103v265M720 580V205h120v375M862 580V290h117v290M1000 580V350h138v230M1160 580V225h135v355M1310 580V310h95v270M1430 580V140h135v440M1595 580V265h110v315M1720 580V310h160v270"/>
+  </g>
+
+  <rect y="610" width="1920" height="245" fill="#d1bda1"/>
+  <rect y="734" width="1920" height="32" fill="#b9aa94"/>
+
+  <g stroke="#b0a18c" stroke-width="3">
+    <rect x="90" y="415" width="1740" height="316" fill="url(#wall)"/>
+    <rect x="115" y="385" width="1690" height="36" fill="#e9dfce"/>
+    <rect x="78" y="412" width="1764" height="18" fill="#f9efdd"/>
+    <rect x="675" y="280" width="570" height="454" rx="4" fill="url(#wall)"/>
+    <path d="M647 318Q960 34 1273 318L1248 343Q960 94 672 343Z" fill="#bcae98"/>
+    <path d="M675 318Q960 62 1245 318V354H675Z" fill="#f0e6d4"/>
+    <path d="M758 710V420Q960 186 1162 420V710Z" fill="url(#archgrid)" stroke="#887d69" stroke-width="9"/>
+    <path d="M960 300V710M855 350V710M1065 350V710M758 495H1162M758 570H1162" stroke="#a2947b" stroke-width="7"/>
+    <rect x="681" y="348" width="558" height="46" fill="#efe7d7" stroke="none"/>
+    <text x="960" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" letter-spacing="3" fill="#34445a" stroke="none">STASIUN JAKARTA KOTA</text>
+    <g fill="#f8f0e0"><rect x="118" y="428" width="21" height="292"/><rect x="319" y="428" width="21" height="292"/><rect x="520" y="428" width="21" height="292"/><rect x="1379" y="428" width="21" height="292"/><rect x="1580" y="428" width="21" height="292"/><rect x="1781" y="428" width="21" height="292"/></g>
+    <g fill="url(#glass)"><rect x="165" y="461" width="130" height="124" rx="4"/><rect x="365" y="461" width="130" height="124" rx="4"/><rect x="565" y="461" width="78" height="124" rx="4"/><rect x="1277" y="461" width="78" height="124" rx="4"/><rect x="1425" y="461" width="130" height="124" rx="4"/><rect x="1625" y="461" width="130" height="124" rx="4"/></g>
+    <path d="M230 461v124M430 461v124M1490 461v124M1690 461v124" stroke="#d8cbb6" stroke-width="6"/>
+    <rect x="92" y="604" width="559" height="17" fill="#9c907e"/><rect x="1269" y="604" width="559" height="17" fill="#9c907e"/>
+  </g>
+
+  <g transform="translate(50 745)"><use href="#tree"/></g>
+  <g transform="translate(1870 745)"><use href="#tree"/></g>
+  <g transform="translate(600 746) scale(.64)"><use href="#tree"/></g>
+  <g transform="translate(1325 746) scale(.64)"><use href="#tree"/></g>
+  <g fill="#54925a"><rect x="135" y="704" width="385" height="24" rx="12"/><rect x="1400" y="704" width="385" height="24" rx="12"/></g>
+
+  <rect y="766" width="1920" height="128" fill="#a5a09a"/>
+  <rect y="850" width="1920" height="42" fill="#746e69"/>
+  <rect y="866" width="1920" height="40" fill="url(#sleepers)"/>
+  <path d="M0 867H1920M0 901H1920" stroke="#343c43" stroke-width="10"/>
+  <path d="M0 863H1920M0 897H1920" stroke="#d0d7db" stroke-width="4"/>
+  <rect y="907" width="1920" height="173" fill="#414951"/>
+  <path d="M0 932H1920" stroke="#68727b" stroke-width="5"/>
+
+  <g id="train" transform="translate(-6400 838)"></g>
+</svg>
+
+<div class="controls">
+  <button id="toggle">Jeda</button>
+  <button id="restart">Ulangi</button>
+  <label>Durasi
+    <input id="duration" type="range" min="5" max="180" step="1" value="30">
+    <input id="secInput" type="number" min="5" max="180" value="30" style="width:70px;background:#0f1822;color:#fff;border:1px solid #2d3e50;border-radius:6px;padding:6px"> <strong>detik</strong><span id="seconds" hidden>30</span>
+  </label>
+  <button id="slower">Lebih lama</button>
+  <button id="faster">Lebih cepat</button>
+  <button id="full">Layar penuh</button>
+  <span id="status">CC 206 13 01 + 8 kereta · 5–180 detik</span>
+</div>
+</main>
+
+<script>
+(() => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const train = document.getElementById('train');
+  const count = 8;
+  const coachPitch = 730;
+  const locoWidth = 920;
+
+  const loco = document.createElementNS(ns, 'use');
+  loco.setAttribute('href', '#locoNew');
+  loco.setAttribute('x', count * coachPitch + 22);
+  train.appendChild(loco);
+
+  for (let i = 0; i < count; i++) {
+    const coach = document.createElementNS(ns, 'use');
+    coach.setAttribute('href', '#coach');
+    coach.setAttribute('x', i * coachPitch);
+    train.appendChild(coach);
+  }
+
+  const totalLength = (count * coachPitch) + locoWidth;
+  const travel = totalLength + 2040; // offscreen left to offscreen right
+  let durationMs = 30000;
+  let elapsed = 0;
+  let last = null;
+  let paused = false;
+
+  const slider = document.getElementById('duration');
+  const secondsLabel = document.getElementById('seconds');
+  const toggleBtn = document.getElementById('toggle');
+  const secInput = document.getElementById('secInput');
+
+  function setDurationSeconds(sec){
+    const next = Math.max(5, Math.min(180, Math.round(sec) || 30));
+    const progress = durationMs ? (elapsed / durationMs) : 0;
+    durationMs = next * 1000;
+    elapsed = progress * durationMs;
+    slider.value = next;
+    secondsLabel.textContent = String(next);
+    secInput.value = next;
+  }
+
+  function render(ts){
+    if (last === null) last = ts;
+    const dt = Math.min(ts - last, 48);
+    last = ts;
+    if (!paused) elapsed = (elapsed + dt) % durationMs;
+    const p = elapsed / durationMs;
+    const x = -totalLength - 60 + (travel * p);
+    train.setAttribute('transform', `translate(${x} 838)`);
+    requestAnimationFrame(render);
+  }
+
+  slider.addEventListener('input', () => setDurationSeconds(+slider.value));
+  secInput.addEventListener('change', () => setDurationSeconds(+secInput.value));
+  document.getElementById('restart').addEventListener('click', () => { elapsed = 0; });
+  toggleBtn.addEventListener('click', () => {
+    paused = !paused;
+    toggleBtn.textContent = paused ? 'Lanjutkan' : 'Jeda';
+  });
+  document.getElementById('slower').addEventListener('click', () => setDurationSeconds(+slider.value + 5));
+  document.getElementById('faster').addEventListener('click', () => setDurationSeconds(+slider.value - 5));
+  document.getElementById('full').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
+
+  setDurationSeconds(30);
+  const qs=new URLSearchParams(location.search);
+  if(qs.has('embed')){
+    document.getElementById('scene').setAttribute('viewBox','0 240 1920 680');
+    setDurationSeconds(50);
+    elapsed=.3*durationMs;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){elapsed=.42*durationMs;paused=true;}
+  }
+  if(qs.has('p')){elapsed=+qs.get('p')*durationMs;paused=true;}
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
