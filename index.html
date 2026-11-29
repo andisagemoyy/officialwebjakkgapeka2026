@@ -64,7 +64,7 @@ nav a:hover::after{width:100%}
   radial-gradient(700px 500px at 10% 110%,rgba(56,120,190,.35),transparent 60%),
   linear-gradient(135deg,var(--navy-2),var(--navy) 55%,var(--navy-3))}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
-.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:84px 0 160px}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:96px 0 120px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:3px;color:#ffd2ae;font-weight:600}
 .eyebrow::before{content:"";width:28px;height:3px;background:var(--orange);border-radius:2px}
 .hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;margin:18px 0 18px;letter-spacing:-1.5px}
@@ -81,8 +81,18 @@ nav a:hover::after{width:100%}
 .hero-meta b{display:block;font-size:24px}
 .hero-meta small{color:#9cb0c6;font-size:12px;letter-spacing:.5px}
 
+/* Background animasi */
+.bgani{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bgani iframe{position:absolute;left:50%;bottom:-10px;width:max(110%,1500px);aspect-ratio:1920/680;transform:translateX(-50%);border:0;filter:blur(2px) saturate(.85) brightness(.9);opacity:.75}
+.bgani::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,48,.97) 0%,rgba(14,34,56,.9) 36%,rgba(17,41,65,.5) 62%,rgba(17,41,65,.3) 100%),linear-gradient(0deg,rgba(11,29,48,.55),transparent 45%),linear-gradient(180deg,rgba(11,29,48,.7),transparent 30%)}
+.hero::before{z-index:0}
+.hero-in{z-index:1}
+.anim-link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;color:#ffd2ae;border-bottom:1px dashed rgba(255,210,174,.5);padding-bottom:2px}
+.anim-link:hover{color:#fff}
+@media (max-width:560px){.bgani iframe{opacity:.5}}
+
 /* Hero visual: departure board */
-.board{background:rgba(5,14,24,.65);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.board{background:rgba(5,14,24,.5);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .board-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .board-head img{width:52px;height:52px;border-radius:12px;background:#fff}
 .board-head .live{font-size:11px;letter-spacing:2px;color:#7fcab2;display:flex;align-items:center;gap:8px}
@@ -206,7 +216,7 @@ footer .brand strong{color:#fff}
   .container{width:calc(100% - 32px)}
   .clock{display:none}
   .grid{grid-template-columns:1fr}
-  .hero-in{padding:56px 0 150px}
+  .hero-in{padding:56px 0 90px}
   .sta{width:120px}.sta.kiri{padding-left:12px}.sta.kanan{padding-right:12px}.sign b{font-size:11px}.train{width:170px}.track small{display:none}
   .sta.tengah{width:auto}.peron{width:190px}
   @keyframes keGmr{0%{left:20px;opacity:0}5%{opacity:1}9%{left:20px}38%{left:calc(50% - 85px)}52%{left:calc(50% - 85px)}84%{left:calc(100% - 190px)}93%{opacity:1}100%{left:calc(100% - 190px);opacity:0}}
@@ -240,6 +250,7 @@ footer .brand strong{color:#fff}
 
 <main>
 <section class="hero" id="beranda" style="padding:0">
+  <div class="bgani" aria-hidden="true"><iframe src="animasi.html?embed" tabindex="-1" title=""></iframe></div>
   <div class="container hero-in">
     <div>
       <div class="eyebrow">SELAMAT BERDINAS · GAPEKA 2026</div>
@@ -254,6 +265,7 @@ footer .brand strong{color:#fff}
         <div><b>2026</b><small>ACUAN GAPEKA</small></div>
         <div><b>24 jam</b><small>SIAP DIPAKAI</small></div>
       </div>
+      <a class="anim-link" href="animasi.html">▶ Lihat animasi CC 206 di Stasiun Jakarta Kota</a>
     </div>
     <div class="board">
       <div class="board-head">
@@ -271,14 +283,6 @@ footer .brand strong{color:#fff}
       <a class="row" href="https://tamankeretadao2026.netlify.app/" target="_blank" rel="noopener"><span class="no">08</span><span>Taman Kereta DAO</span><span class="st">Stabling</span></a>
       <a class="row" href="https://sijaga-stanformasi-jakk.ai.studio/" target="_blank" rel="noopener"><span class="no">09</span><span>SiJaga Stanformasi<small style="display:block;font-size:11px;color:#ffc08f">by Adi Hartono</small></span><span class="st w">Laporan</span></a>
     </div>
-  </div>
-  <div class="rail" aria-hidden="true">
-    <div class="sta kiri"><div class="sign"><small>STASIUN</small><b>JAKARTA KOTA</b><em>JAKK</em></div></div>
-    <div class="track t1"><div class="train ke-jakk"></div></div>
-    <div class="track t2"><div class="train ke-gmr"></div></div>
-    <div class="peron"></div>
-    <div class="sta tengah"><div class="sign"><small>STASIUN</small><b>GAMBIR</b><em>GMR</em></div></div>
-    <div class="sta kanan"><div class="sign"><small>STASIUN</small><b>MANGGARAI</b><em>MRI</em></div></div>
   </div>
 </section>
 
@@ -486,20 +490,6 @@ footer .brand strong{color:#fff}
       </article>
     </div>
     <p class="empty" id="kosong">Aplikasi tidak ditemukan. Coba kata kunci lain.</p>
-  </div>
-</section>
-
-<section class="lintas" id="lintas" aria-label="Animasi lintas Jakarta Kota">
-  <div class="container">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker">LINTAS JAKARTA KOTA</div>
-        <h2>Berangkat dari JAKK.</h2>
-        <p>Lokomotif CC 206 13 01 menarik rangkaian kereta melintas di depan Stasiun Jakarta Kota.</p>
-      </div>
-    </div>
-    <div class="lintas-frame reveal"><iframe src="animasi.html?embed" title="Animasi kereta melintas di depan Stasiun Jakarta Kota" loading="lazy" tabindex="-1"></iframe></div>
-    <div class="lintas-cap"><span>Animasi vektor HD · berjalan otomatis</span><a href="animasi.html">Lihat animasi penuh ↗</a></div>
   </div>
 </section>
 
