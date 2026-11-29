@@ -83,11 +83,11 @@ nav a:hover::after{width:100%}
 
 /* Background animasi */
 .bgani{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.bgani iframe{position:absolute;left:50%;bottom:-10px;width:max(110%,1500px);aspect-ratio:1920/680;transform:translateX(-50%);border:0;filter:blur(2px) saturate(.85) brightness(.9);opacity:.75}
-.bgani::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,48,.97) 0%,rgba(14,34,56,.9) 36%,rgba(17,41,65,.5) 62%,rgba(17,41,65,.3) 100%),linear-gradient(0deg,rgba(11,29,48,.55),transparent 45%),linear-gradient(180deg,rgba(11,29,48,.7),transparent 30%)}
+.bgani iframe{position:absolute;left:50%;bottom:0;height:100%;min-width:100%;width:auto;aspect-ratio:1920/680;transform:translateX(-50%);border:0;filter:saturate(.95) brightness(.95);opacity:1}
+.bgani::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,48,.93) 0%,rgba(14,34,56,.82) 42%,rgba(17,41,65,.25) 64%,rgba(17,41,65,.08) 100%),linear-gradient(180deg,rgba(11,29,48,.55),transparent 28%)}
 .hero::before{z-index:0}
 .hero-in{z-index:1}
-@media (max-width:560px){.bgani iframe{opacity:.5}}
+@media (max-width:560px){.bgani::after{background:linear-gradient(180deg,rgba(11,29,48,.9),rgba(11,29,48,.8) 60%,rgba(11,29,48,.45))}}
 
 /* Hero visual: departure board */
 .board{background:rgba(5,14,24,.5);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
