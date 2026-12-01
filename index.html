@@ -170,6 +170,19 @@ html[data-theme="dark"] .chip.on{background:var(--orange);border-color:var(--ora
 html[data-theme="dark"] .open{background:var(--orange)}
 .open:hover{background:var(--orange);transform:translateX(2px)}
 .empty{display:none;text-align:center;color:var(--muted);padding:40px}
+.docs{display:flex;flex-direction:column;gap:10px}
+.doc{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.doc:hover{transform:translateX(4px);border-color:var(--orange)}
+.doc .ft{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff}
+.ft.pdf{background:#d9453b}.ft.excel{background:#1f8a4c}.ft.word{background:#2b5fb8}.ft.gambar{background:#8a4fd1}.ft.link{background:var(--navy)}
+html[data-theme="dark"] .ft.link{background:#35506e}
+.doc h4{margin:0 0 4px;font-size:16px}
+.doc p{margin:0;color:var(--muted);font-size:13.5px}
+.doc .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:11.5px;color:var(--muted)}
+.doc .meta .tag{margin:0;font-size:10.5px;padding:2px 8px}
+.doc .go{font-size:13px;font-weight:700;color:var(--orange);white-space:nowrap}
+.docs-empty{text-align:center;color:var(--muted);padding:36px;border:1.5px dashed var(--line);border-radius:16px}
+@media (max-width:640px){.doc{grid-template-columns:44px 1fr}.doc .ft{width:44px;height:44px}.doc .go{display:none}}
 
 /* Kategori strip */
 .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
@@ -242,6 +255,7 @@ footer .brand strong{color:#fff}
       <a href="#beranda">Beranda</a>
       <a href="#aplikasi">Aplikasi</a>
       <a href="#kategori">Kategori</a>
+      <a href="#dokumen">Dokumen</a>
       <a href="#tentang">Tentang</a>
     </nav>
     <div class="head-right">
@@ -560,10 +574,27 @@ footer .brand strong{color:#fff}
   </div>
 </section>
 
+<section id="dokumen" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">03 / BANK DOKUMEN</div>
+        <h2>Bank Dokumen JAKK</h2>
+        <p>Kumpulan dokumen penting Stasiun Jakarta Kota: GAPEKA, pola stabling, nota dinas, SOP, dan formulir. Cari lalu buka langsung.</p>
+      </div>
+      <div class="count"><b id="jmlDok">0</b> dokumen</div>
+    </div>
+    <div class="filters reveal" role="toolbar" aria-label="Saring dokumen" id="dokFilter">
+      <input class="search" id="cariDok" type="search" placeholder="Cari dokumen…" aria-label="Cari dokumen">
+    </div>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
+
 <section class="about" id="tentang">
   <div class="container about-in">
     <div class="reveal">
-      <div class="sec-kicker">03 / TENTANG PORTAL</div>
+      <div class="sec-kicker">04 / TENTANG PORTAL</div>
       <h2>Satu pintu untuk<br>alat kerja <span>JAKK.</span></h2>
       <p>Portal ini mengumpulkan aplikasi pendukung kerja petugas Stasiun Jakarta Kota yang disusun mengikuti GAPEKA 2026. Setiap aplikasi berjalan langsung di browser, tanpa instalasi, dan dapat dibuka dari komputer dinas maupun ponsel.</p>
       <p>Data pada aplikasi yang menyimpan isian (misalnya kalender dinas dan laporan) tersimpan di perangkat masing-masing pengguna.</p>
@@ -629,5 +660,17 @@ document.documentElement.classList.add("js");
 })();
 </script>
 <script>(()=>{const l=document.querySelector('.board-list');if(!l)return;const f=()=>l.classList.toggle('end',l.scrollTop+l.clientHeight>=l.scrollHeight-4);l.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script src="dokumen.js"></script>
+<script>(()=>{const D=(window.BANK_DOKUMEN||[]).slice().sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''));
+const box=document.getElementById('docs'),fb=document.getElementById('dokFilter'),q=document.getElementById('cariDok');
+document.getElementById('jmlDok').textContent=D.length;let cat='semua';
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const tgl=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||'');return m?(+m[3])+' '+bln[m[2]-1]+' '+m[1]:esc(t)};
+const cats=[...new Set(D.map(d=>d.kategori).filter(Boolean))];
+['semua',...cats].forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(i?'':' on');b.textContent=i?c:'Semua';b.onclick=()=>{cat=c;fb.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw()};fb.insertBefore(b,q)});
+function draw(){const k=q.value.trim().toLowerCase();const L=D.filter(d=>(cat==='semua'||d.kategori===cat)&&(!k||[d.judul,d.kategori,d.ket,d.jenis].join(' ').toLowerCase().includes(k)));
+box.innerHTML=L.length?L.map(d=>{const j=(d.jenis||'Link');return '<a class="doc" href="'+esc(d.url||'#')+'" target="_blank" rel="noopener"><span class="ft '+esc(j.toLowerCase())+'">'+esc(j.toUpperCase().slice(0,5))+'</span><div><div class="meta"><span class="tag">'+esc(d.kategori)+'</span><span>'+tgl(d.tanggal)+'</span></div><h4>'+esc(d.judul)+'</h4>'+(d.ket?'<p>'+esc(d.ket)+'</p>':'')+'</div><span class="go">Buka ↗</span></a>'}).join(''):'<div class="docs-empty">'+(D.length?'Dokumen tidak ditemukan. Coba kata kunci lain.':'Belum ada dokumen di bank dokumen.')+'</div>'}
+q.addEventListener('input',draw);draw();})();</script>
 </body>
 </html>

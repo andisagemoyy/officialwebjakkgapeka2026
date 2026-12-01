@@ -1,6 +1,6 @@
 // Service worker sederhana: halaman portal tetap bisa dibuka saat sinyal lemah.
-const CACHE = 'portal-jakk-v4';
-const FILES = ['./', 'index.html', 'animasi.html', 'manifest.webmanifest',
+const CACHE = 'portal-jakk-v5';
+const FILES = ['./', 'index.html', 'animasi.html', 'manifest.webmanifest', 'dokumen.js',
   'assets/logo-kai.webp', 'assets/ppka-full.webp', 'assets/icon-192.png', 'assets/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
