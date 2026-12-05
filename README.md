@@ -1,6 +1,6 @@
 # Portal Resmi Aplikasi JAKK · GAPEKA 2026
 
-Portal resmi aplikasi kerja Stasiun Jakarta Kota (JAKK). Situs statis satu halaman (`index.html`) yang menampilkan dan menjelaskan 11 aplikasi:
+Portal resmi aplikasi kerja Stasiun Jakarta Kota (JAKK). Situs statis satu halaman (`index.html`) yang menampilkan dan menjelaskan 12 aplikasi:
 
 1. Pantauan Jadwal KA JAKK
 2. Edit LAPKA dan LKDR
@@ -13,5 +13,6 @@ Portal resmi aplikasi kerja Stasiun Jakarta Kota (JAKK). Situs statis satu halam
 9. SiJaga Stanformasi (by Adi Hartono)
 10. Kunci Jawaban UPO POP PLR
 11. Monitoring Sertifikasi Daop 1 Jakarta (by Adi Hartono)
+12. Form Langsir JAKK
 
 Deploy ke Netlify: hubungkan repo ini, tanpa build command, publish directory `/`.
