@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Portal Resmi Aplikasi JAKK · GAPEKA 2026">
 <meta property="og:description" content="12 aplikasi kerja Stasiun Jakarta Kota dalam satu tempat: jadwal, LAPKA, laporan, kalender dinas, stabling DAO, form langsir, stanformasi, kunci jawaban UPO POP PLR, dan monitoring sertifikasi.">
-<meta property="og:image" content="https://officialwebjakkgapeka2026.netlify.app/assets/og-portal.png">
-<meta property="og:url" content="https://officialwebjakkgapeka2026.netlify.app/">
+<meta property="og:image" content="https://officialjakk2026.netlify.app/assets/og-portal.png">
+<meta property="og:url" content="https://officialjakk2026.netlify.app/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,6 +58,8 @@ nav a:hover::after{width:100%}
 .clock small{display:block;color:#9cb0c6;font-size:10.5px}
 .theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;font-size:16px}
 .theme-btn:hover{background:rgba(255,255,255,.08)}
+.menu-btn{display:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.menu-btn:hover{background:rgba(255,255,255,.08)}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:
@@ -108,27 +110,6 @@ nav a:hover::after{width:100%}
 .row .no{color:var(--orange);font-weight:700}
 .row .st{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(127,202,178,.15);color:#9be0c8}
 .row .st.w{background:rgba(250,141,60,.15);color:#ffc08f}
-.rail{position:absolute;left:0;right:0;bottom:0;height:118px;overflow:hidden}
-.track{position:absolute;left:0;right:0;height:34px;background:
-  repeating-linear-gradient(90deg,transparent 0 24px,rgba(255,255,255,.13) 24px 30px),
-  linear-gradient(transparent 9px,rgba(255,255,255,.28) 9px 12px,transparent 12px 23px,rgba(255,255,255,.28) 23px 26px,transparent 26px)}
-.track.t1{bottom:46px}.track.t2{bottom:4px}
-.track small{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:9.5px;letter-spacing:2px;color:rgba(255,255,255,.35)}
-.train{position:absolute;bottom:4px;height:26px;width:300px;background:linear-gradient(180deg,#f3f6fa,#cfd8e3);box-shadow:inset 0 -5px 0 var(--orange);opacity:0}
-.train::before{content:"";position:absolute;top:6px;left:28px;right:28px;height:8px;background:repeating-linear-gradient(90deg,#29405a 0 20px,transparent 20px 28px);border-radius:3px}
-.train.ke-gmr{border-radius:6px 16px 16px 6px;animation:keGmr 22s ease-in-out infinite}
-.train.ke-jakk{border-radius:16px 6px 6px 16px;animation:keJakk 22s ease-in-out infinite;animation-delay:-11s}
-@keyframes keGmr{0%{left:60px;opacity:0}5%{opacity:1}9%{left:60px}38%{left:calc(50% - 150px)}52%{left:calc(50% - 150px)}84%{left:calc(100% - 360px)}93%{opacity:1}100%{left:calc(100% - 360px);opacity:0}}
-@keyframes keJakk{0%{left:calc(100% - 360px);opacity:0}5%{opacity:1}9%{left:calc(100% - 360px)}38%{left:calc(50% - 150px)}52%{left:calc(50% - 150px)}84%{left:60px}93%{opacity:1}100%{left:60px;opacity:0}}
-.sta{position:absolute;bottom:0;top:0;width:190px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start}
-.sta.kiri{left:0;background:linear-gradient(90deg,var(--navy-2) 55%,transparent);align-items:flex-start;padding-left:24px}
-.sta.kanan{right:0;background:linear-gradient(270deg,var(--navy-3) 55%,transparent);align-items:flex-end;padding-right:24px}
-.sta.tengah{left:50%;width:auto;transform:translateX(-50%);align-items:center;background:none}
-.peron{position:absolute;left:50%;transform:translateX(-50%);width:340px;bottom:38px;height:8px;background:rgba(250,141,60,.45);border-radius:2px}
-.sign{background:#1f4e8c;border:2px solid #e8edf3;border-radius:4px;padding:3px 10px;text-align:center;line-height:1.1;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.sign small{display:block;font-size:8px;letter-spacing:2px;color:#cfe0f5}
-.sign b{display:block;font-size:13px;letter-spacing:1px;white-space:nowrap}
-.sign em{display:block;font-style:normal;font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px}
 
 /* Sections */
 section{padding:88px 0}
@@ -204,13 +185,53 @@ html[data-theme="dark"] .ft.link{background:#35506e}
 .step strong{display:block}
 .step small{color:#a9bacb;font-size:13.5px}
 
-/* Pita animasi */
-.lintas{padding:0 0 88px}
-.lintas-frame{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#a9e3f5;aspect-ratio:1920/680}
-.lintas-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.lintas-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
-.lintas-cap a{color:var(--ink);font-weight:600;border:1px solid var(--line);padding:9px 14px;border-radius:10px;background:var(--card)}
-.lintas-cap a:hover{border-color:var(--orange)}
+/* Bagikan / QR */
+.share-box{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.qr{width:212px;height:212px;padding:16px;background:#fff;border-radius:18px;border:1px solid var(--line);position:relative}
+.qr svg{width:100%;height:100%;display:block}
+.share-box h2{font-size:clamp(26px,3.4vw,38px);margin:8px 0 10px;letter-spacing:-.6px;line-height:1.1}
+.share-box p{margin:0 0 6px;color:var(--muted);max-width:560px}
+.share-url{display:inline-block;margin:10px 0 22px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--ink);background:var(--paper);border:1px dashed var(--line);padding:6px 12px;border-radius:8px;word-break:break-all}
+.btn-line{border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer;font-family:inherit}
+.btn-line:hover{border-color:var(--orange)}
+.share-box .btn-primary{border:0;cursor:pointer;font-family:inherit}
+@media (max-width:720px){.share-box{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px;gap:24px}.share-box .cta{justify-content:center}}
+
+/* Pasang di HP */
+[hidden]{display:none!important}
+.pasang-dlg{border:0;padding:0;border-radius:22px;max-width:min(420px,calc(100% - 32px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.pasang-dlg::backdrop{background:rgba(5,14,24,.6);backdrop-filter:blur(3px)}
+.pasang-in{padding:26px 24px 22px}
+.pasang-in h3{margin:0 0 4px;font-size:21px}
+.pasang-in>p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.pasang-step{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line);font-size:15px}
+.pasang-step b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:14px}
+.pasang-step svg{width:22px;height:22px;vertical-align:-5px;color:#0a84ff}
+.pasang-tutup{margin-top:16px;width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
+
+/* Poster QR untuk dicetak (A4) */
+#poster{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html.print-qr body>*:not(#poster){display:none!important}
+  html.print-qr body{background:#fff}
+  html.print-qr #poster{display:flex}
+}
+#poster{width:210mm;height:296mm;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;color:#0b1d30;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.pst-head{width:100%;background:#112941;color:#fff;text-align:center;padding:16mm 12mm 12mm;border-bottom:3mm solid #fa8d3c}
+.pst-head img{height:26mm;background:#fff;border-radius:4mm;padding:2mm}
+.pst-head small{display:block;letter-spacing:2.5mm;font-size:10pt;color:#ffd2ae;margin-top:6mm;font-weight:600}
+.pst-head h1{margin:2mm 0 0;font-size:34pt;line-height:1.05;letter-spacing:-.5pt}
+.pst-head h1 span{color:#fa8d3c}
+.pst-mid{text-align:center}
+.pst-mid .pst-qr{width:118mm;height:118mm;padding:10mm;border:1.2mm solid #112941;border-radius:6mm;margin:0 auto}
+.pst-mid .pst-qr svg{width:100%;height:100%;display:block}
+.pst-mid b{display:block;font-size:22pt;margin-top:8mm}
+.pst-mid p{margin:2mm 0 0;font-size:13pt;color:#455a72}
+.pst-mid code{display:inline-block;margin-top:5mm;font-size:12pt;background:#f1f4f8;padding:2mm 4mm;border-radius:2mm}
+.pst-foot{width:100%;text-align:center;padding:0 14mm 14mm;font-size:11pt;color:#455a72}
+.pst-foot div{display:flex;justify-content:center;gap:4mm;flex-wrap:wrap;margin-bottom:5mm}
+.pst-foot span{border:.4mm solid #c9d3df;border-radius:10mm;padding:1.5mm 5mm;color:#112941;font-weight:600}
 
 /* Footer */
 footer{background:var(--navy-2);color:#9cb0c6;padding:40px 0;font-size:13.5px}
@@ -226,6 +247,11 @@ footer .brand strong{color:#fff}
   .hero-in,.about-in{grid-template-columns:1fr}
   .board{max-width:520px}
   nav{display:none}
+  .menu-btn{display:block}
+  .header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:78px;left:0;right:0;background:rgba(11,29,48,.98);border-bottom:1px solid rgba(255,255,255,.1);padding:8px 24px 16px;box-shadow:0 16px 32px -12px rgba(0,0,0,.6)}
+  .header.open nav a{padding:14px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .header.open nav a:last-child{border-bottom:0}
+  .header.open nav a::after{display:none}
   .cats{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){
@@ -233,10 +259,6 @@ footer .brand strong{color:#fff}
   .clock{display:none}
   .grid{grid-template-columns:1fr}
   .hero-in{padding:56px 0 90px}
-  .sta{width:120px}.sta.kiri{padding-left:12px}.sta.kanan{padding-right:12px}.sign b{font-size:11px}.train{width:170px}.track small{display:none}
-  .sta.tengah{width:auto}.peron{width:190px}
-  @keyframes keGmr{0%{left:20px;opacity:0}5%{opacity:1}9%{left:20px}38%{left:calc(50% - 85px)}52%{left:calc(50% - 85px)}84%{left:calc(100% - 190px)}93%{opacity:1}100%{left:calc(100% - 190px);opacity:0}}
-  @keyframes keJakk{0%{left:calc(100% - 190px);opacity:0}5%{opacity:1}9%{left:calc(100% - 190px)}38%{left:calc(50% - 85px)}52%{left:calc(50% - 85px)}84%{left:20px}93%{opacity:1}100%{left:20px;opacity:0}}
   .search{max-width:none;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
@@ -251,16 +273,18 @@ footer .brand strong{color:#fff}
       <img src="assets/ppka-full.webp" alt="PPKA Stasiun Jakarta Kota">
       <div><strong>JAKARTA KOTA<span>.</span></strong><small>GAPEKA 2026</small></div>
     </a>
-    <nav aria-label="Navigasi utama">
+    <nav id="menu" aria-label="Navigasi utama">
       <a href="#beranda">Beranda</a>
       <a href="#aplikasi">Aplikasi</a>
       <a href="#kategori">Kategori</a>
       <a href="#dokumen">Dokumen</a>
       <a href="#tentang">Tentang</a>
+      <a href="#bagikan">QR</a>
     </nav>
     <div class="head-right">
       <div class="clock" aria-live="off"><time id="jam">--:--:--</time><small id="tgl">WIB</small></div>
       <button class="theme-btn" id="tema" type="button" aria-label="Ganti tema terang/gelap">☾</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-controls="menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -276,9 +300,10 @@ footer .brand strong{color:#fff}
       <div class="cta">
         <a class="btn btn-primary" href="#aplikasi">Jelajahi aplikasi <span aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="#tentang">Tentang portal</a>
+        <button class="btn btn-ghost pasang-btn" type="button" hidden style="background:none;cursor:pointer;font-family:inherit">📲 Pasang di HP</button>
       </div>
       <div class="hero-meta">
-        <div><b>12</b><small>APLIKASI AKTIF</small></div>
+        <div><b data-jml-app>12</b><small>APLIKASI AKTIF</small></div>
         <div><b>2026</b><small>ACUAN GAPEKA</small></div>
         <div><b>24 jam</b><small>SIAP DIPAKAI</small></div>
       </div>
@@ -316,7 +341,7 @@ footer .brand strong{color:#fff}
         <h2>Aplikasi &amp; program</h2>
         <p>Pilih aplikasi yang ingin digunakan. Setiap kartu menjelaskan isi dan fungsi aplikasinya.</p>
       </div>
-      <div class="count"><b>12</b> aplikasi</div>
+      <div class="count"><b data-jml-app>12</b> aplikasi</div>
     </div>
 
     <div class="filters reveal" role="toolbar" aria-label="Saring aplikasi">
@@ -627,6 +652,25 @@ footer .brand strong{color:#fff}
     </div>
   </div>
 </section>
+
+<section id="bagikan">
+  <div class="container">
+    <div class="share-box reveal">
+      <div class="qr" id="qrPortal" role="img" aria-label="Kode QR menuju portal JAKK"><svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#0b1d30" d="M0 0.5h7m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m3 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h3m1 0h6m1 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m5 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h2m1 0h4m1 0h1m2 0h2m1 0h1m-24 1h7m1 0h1m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-32 1h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-28 1h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h2m-30 1h1m2 0h1m1 0h2m2 0h6m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-31 1h1m1 0h4m4 0h2m4 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m-25 1h2m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2m-33 1h2m2 0h3m1 0h2m2 0h1m3 0h4m1 0h1m2 0h3m4 0h1m-28 1h2m1 0h2m4 0h2m2 0h6m1 0h7m-31 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h3m2 0h1m1 0h2m2 0h1m4 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-32 1h2m1 0h1m1 0h2m1 0h1m3 0h5m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-31 1h5m3 0h5m2 0h2m2 0h1m3 0h1m1 0h1m1 0h4m1 0h1m-33 1h2m1 0h2m1 0h4m3 0h1m2 0h1m1 0h5m4 0h3m1 0h1m-32 1h3m4 0h4m4 0h2m1 0h1m4 0h1m2 0h1m2 0h2m1 0h1m-33 1h1m2 0h4m1 0h1m1 0h2m2 0h2m4 0h3m2 0h3m1 0h3m-32 1h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m2 0h3m1 0h4m-32 1h1m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h2m3 0h1m1 0h6m1 0h1m-24 1h2m4 0h4m1 0h3m2 0h1m3 0h1m1 0h3m-33 1h7m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m2 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h3m6 0h1m1 0h1m2 0h1m2 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m3 0h2m1 0h2m2 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m3 0h2m1 0h3m-31 1h7m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h3m1 0h2m3 0h1"/></svg></div>
+      <div>
+        <div class="sec-kicker">05 / BAGIKAN PORTAL</div>
+        <h2>Pindai, langsung buka.</h2>
+        <p>Arahkan kamera HP ke kode QR ini untuk membuka portal. Cetak posternya dan tempel di ruang PPKA/PAP/PLR, supaya petugas baru bisa langsung memakai semua aplikasi.</p>
+        <span class="share-url">officialjakk2026.netlify.app</span>
+        <div class="cta">
+          <button class="btn btn-primary" id="cetakQr" type="button">Cetak poster QR <span aria-hidden="true">⎙</span></button>
+          <button class="btn btn-line" id="salinLink" type="button">Salin link</button>
+          <button class="btn btn-line pasang-btn" type="button" hidden>📲 Pasang di HP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -636,6 +680,36 @@ footer .brand strong{color:#fff}
     <a class="top" href="#beranda">Kembali ke atas ↑</a>
   </div>
 </footer>
+
+<dialog class="pasang-dlg" id="pasangDlg" aria-labelledby="pasangJudul">
+  <div class="pasang-in">
+    <h3 id="pasangJudul">📲 Pasang Portal JAKK di iPhone</h3>
+    <p>Supaya portal bisa dibuka langsung dari layar utama, seperti aplikasi.</p>
+    <div class="pasang-step"><b>1</b><span>Buka portal ini di <strong>Safari</strong></span></div>
+    <div class="pasang-step"><b>2</b><span>Ketuk tombol <strong>Bagikan</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="ikon Bagikan"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg> di bagian bawah layar</span></div>
+    <div class="pasang-step"><b>3</b><span>Gulir lalu pilih <strong>Tambahkan ke Layar Utama</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="ikon tambah"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></div>
+    <div class="pasang-step"><b>4</b><span>Ketuk <strong>Tambah</strong> di pojok kanan atas. Selesai!</span></div>
+    <button class="btn btn-primary pasang-tutup" type="button" id="pasangTutup">Mengerti</button>
+  </div>
+</dialog>
+
+<div id="poster" aria-hidden="true">
+  <div class="pst-head">
+    <img src="assets/logo-kai.webp" alt="">
+    <small>PORTAL RESMI APLIKASI · GAPEKA 2026</small>
+    <h1>Stasiun Jakarta <span>Kota.</span></h1>
+  </div>
+  <div class="pst-mid">
+    <div class="pst-qr" id="qrPoster"></div>
+    <b>Pindai dengan kamera HP</b>
+    <p>Semua aplikasi kerja petugas JAKK dalam satu tempat</p>
+    <code>officialjakk2026.netlify.app</code>
+  </div>
+  <div class="pst-foot">
+    <div><span>Jadwal</span><span>Laporan</span><span>Dinas</span><span>Stabling</span><span>Belajar</span><span>Bank Dokumen</span></div>
+    Stasiun Jakarta Kota · Daop 1 Jakarta
+  </div>
+</div>
 
 <script>
 document.documentElement.classList.add("js");
@@ -668,6 +742,50 @@ document.documentElement.classList.add("js");
   chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.f)})});
   q.addEventListener('input',apply);
   [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(){pick(a.dataset.go)})});
+
+  // Jumlah aplikasi dihitung otomatis dari kartu (tidak perlu ubah angka manual)
+  [].forEach.call(document.querySelectorAll('[data-jml-app]'),function(b){b.textContent=cards.length});
+  [].forEach.call(document.querySelectorAll('.cat[data-go]'),function(a){
+    var n=cards.filter(function(c){return c.dataset.cat===a.dataset.go}).length;
+    a.querySelector('b').textContent=(n<10?'0':'')+n;
+  });
+
+  // Menu HP
+  var header=document.querySelector('.header'),menuBtn=document.getElementById('menuBtn');
+  function setMenu(open){header.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Tutup menu':'Buka menu');menuBtn.textContent=open?'✕':'☰'}
+  menuBtn.addEventListener('click',function(){setMenu(!header.classList.contains('open'))});
+  [].forEach.call(document.querySelectorAll('#menu a'),function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  document.addEventListener('click',function(e){if(!header.contains(e.target))setMenu(false)});
+
+  // QR: cetak poster & salin link
+  var URL_PORTAL='https://officialjakk2026.netlify.app/';
+  document.getElementById('qrPoster').innerHTML=document.getElementById('qrPortal').innerHTML;
+  document.getElementById('cetakQr').addEventListener('click',function(){
+    root.classList.add('print-qr');window.print();
+  });
+  window.addEventListener('afterprint',function(){root.classList.remove('print-qr')});
+  var salin=document.getElementById('salinLink');
+  salin.addEventListener('click',function(){
+    function ok(){salin.textContent='Link tersalin ✓';setTimeout(function(){salin.textContent='Salin link'},2000)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(URL_PORTAL).then(ok,function(){prompt('Salin link portal:',URL_PORTAL)})}
+    else prompt('Salin link portal:',URL_PORTAL);
+  });
+
+  // Pasang di HP (Android/komputer: jendela pasang bawaan; iPhone: panduan)
+  var pasangBtns=[].slice.call(document.querySelectorAll('.pasang-btn')),dlg=document.getElementById('pasangDlg'),promptPasang=null;
+  var sudahTerpasang=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function tampilPasang(v){pasangBtns.forEach(function(b){b.hidden=!v})}
+  if(!sudahTerpasang&&iOS)tampilPasang(true);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptPasang=e;if(!sudahTerpasang)tampilPasang(true)});
+  window.addEventListener('appinstalled',function(){promptPasang=null;tampilPasang(false)});
+  pasangBtns.forEach(function(b){b.addEventListener('click',function(){
+    if(promptPasang){promptPasang.prompt();promptPasang.userChoice.then(function(r){if(r.outcome==='accepted')tampilPasang(false);promptPasang=null})}
+    else if(dlg.showModal)dlg.showModal();
+  })});
+  document.getElementById('pasangTutup').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
   // Animasi muncul
   var els=document.querySelectorAll('.reveal');
